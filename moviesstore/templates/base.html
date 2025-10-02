@@ -34,6 +34,9 @@
             <a class="nav-link" href=
               "{% url 'movies.index' %}">Movies</a>
             <a class="nav-link"
+              href="{% url 'petitions.index' %}">Petitions
+            </a>
+            <a class="nav-link"
               href="{% url 'cart.index' %}">Cart</a>
             <div class="vr bg-white mx-2 d-none d-lg-block"></div>
             {% if user.is_authenticated %}
@@ -86,13 +89,13 @@
             <b>CONTACT</b>
             <hr />
             <p><i class="fas fa-home me-2"></i>
-              150-2345 Tokyo-to, Japan
+              225 North Avenue NW, Atlanta, Georgia
             </p>
             <p><i class="fas fa-envelope me-2"></i>
-              info@moviesstore.com
+              info@gtmoviesstore.com
             </p>
             <p><i class="fas fa-phone me-2"></i>
-              +81 03-3333-3333
+              +1 123 456 7890
             </p>
           </div>
         </div>

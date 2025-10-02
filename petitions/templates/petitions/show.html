@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block content %}
+{% load static %}
+<div class="p-3">
+  <div class="container">
+    <div class="row mt-3">
+      <div class="col-md-6 mx-auto mb-3">
+        <h2>{{ template_data.petition.name }}</h2>
+        <hr />
+        <p><b>Description:</b> {{ template_data.petition.description }}</p>
+        <p><b>Votes:</b> {{ template_data.votes }}</p>
+        {% if user.is_authenticated %}
+        <div class="container mt-4">
+          <div class="row justify-content-center">
+            <div class="col-12">
+              <div class="card shadow p-3 mb-4 rounded">
+                <div class="card-body">
+                    {% if template_data.already_voted %}
+                    <b class="text-start">You have already voted for this petition!</b>
+                    {% else %}
+                  <b class="text-start">Add your vote to the petition?
+                    </b><br /><br />
+                  <form method="POST" action="{% url 'petitions.vote' id=template_data.petition.id %}">
+                    {% csrf_token %}
+                    <div class="text-center">
+                      <button type="submit"
+                        class="btn bg-dark text-white">
+                        Vote!
+                      </button>
+                    </div>
+                  </form>
+                  {% endif %}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock content %}
